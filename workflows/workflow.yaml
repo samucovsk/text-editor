@@ -1,0 +1,19 @@
+name: Continuos Integration
+
+on: pull_request
+
+jobs:   #são os passos a passo que vai rodar quando as condições forem atendidas
+  continuos-integration:    #nome do job
+    runs-on: ubuntu-latest    #maquina que ele vai rodar
+    steps:
+      - uses: actions/checkout@v3   # Faz o clone do repositório dentro do runner
+      - name: Using Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: 16.
+      - name: run install, build and test
+        run: |
+          npm install
+          npm run build
+          npm run test
+    
